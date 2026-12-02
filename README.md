@@ -13,6 +13,7 @@
 
 ## Overview
 
+
 A transaction hits the API Gateway, gets validated and deduplicated, and flows through Kafka: **8 fraud rules evaluate it → a risk score gets computed → scores ≥70 open a case → notifications fan out by severity.** In parallel, an aggregator service stitches every event for that transaction into one unified case record, and an analytics service rolls it into live daily metrics — all off the same topics, with no extra service-to-service calls.
 
 Every item from the original build spec has been implemented: 12 backend services, a React/TypeScript dashboard, an API Gateway, Prometheus/Grafana, ELK logging, a transaction simulator, CSV/Excel/PDF reporting, and CI covering all services plus a full-stack smoke test.
